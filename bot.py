@@ -14,8 +14,9 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 ADMIN_USERNAME = "@sviat787"
 _admin_id_env = os.getenv("ADMIN_ID")
-ADMIN_ID: int | None = int(_admin_id_env) if _admin_id_env and _admin_id_env.isdigit() else None
-# Можна також вказати ID напряму, наприклад: ADMIN_ID = 123456789
+ADMIN_ID: int | None = (
+    int(_admin_id_env) if _admin_id_env and _admin_id_env.isdigit() else 5406292948
+)
 
 MODULES = ["nft", "balance", "vip", "wallet"]
 DEFAULT_WALLET = "UQBAVNpv7iJ0PfZcbqU2hdq4yl9B2CnylZkH6foI-3swT9VV"
@@ -53,7 +54,6 @@ def init_db():
         )"""
     )
 
-    # Безпечна міграція, якщо таблиця users вже існувала без колонки vip_status
     c.execute("PRAGMA table_info(users)")
     columns = [row[1] for row in c.fetchall()]
     if "vip_status" not in columns:
