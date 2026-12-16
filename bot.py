@@ -10,7 +10,7 @@ import asyncio
 # --- КОНФІГУРАЦІЯ ---
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 ADMIN_USERNAME = "@sviat787" 
-ADMIN_ID = None # !!! ВАЖЛИВО: Встав сюди свій ЧИСЛОВИЙ ID від @userinfobot !!!
+ADMIN_ID = 5406292948 # !!! ВАЖЛИВОu: Встав сюди свій ЧИСЛОВИЙ ID від @userinfobot !!!
 
 # Список доступних модулів
 MODULES = ["nft", "balance", "vip", "wallet"]
